@@ -1,0 +1,92 @@
+[
+  {
+    "name": "/create-feature-simple",
+    "scope": "feature",
+    "description": "Create a full feature using unified cubit template.",
+    "prompt": "@workspace Create feature \"{feature_name}\" using unified Cubit template. Use {HTTP_METHOD} {API_ENDPOINT}. Generate repository, logic, UI, service, and optional models. Register DI + route. note: \"{note}\""
+  },
+  {
+    "name": "/create-feature-list",
+    "scope": "feature",
+    "description": "Create a complex list feature using unified Bloc list template.",
+    "prompt": "@workspace Create list feature \"{feature_name}\" using unified Bloc list template (paging, filter, refresh). Generate repo, logic, UI, service. Register DI + route. note: \"{note}\""
+  },
+  {
+    "name": "/create-feature-form",
+    "scope": "feature",
+    "description": "Create a full form feature using unified add/create template.",
+    "prompt": "@workspace Create form feature \"{feature_name}\" using unified form template. Generate repo, logic, form widget, and service. Register DI. note: \"{note}\""
+  },
+  {
+    "name": "/generate-model",
+    "scope": "model",
+    "description": "Generate models only.",
+    "prompt": "@workspace Create ONLY model(s) for \"{feature_name}\" at models/. Fields: {model_fields}. use AppResponseParser for handle parsing data. note: \"{note}\""
+  },
+  {
+    "name": "/generate-service",
+    "scope": "service",
+    "description": "Create or update service only.",
+    "prompt": "@workspace Update ONLY {feature_name}_service.dart by adding function using {HTTP_METHOD} {API_ENDPOINT} returning {return_type}. note: \"{note}\""
+  },
+  {
+    "name": "/generate-cubit",
+    "scope": "logic",
+    "description": "Generate Cubit-only logic.",
+    "prompt": "@workspace Generate ONLY Cubit logic for feature \"{feature_name}\" using unified cubit template. note: \"{note}\""
+  },
+  {
+    "name": "/generate-bloc",
+    "scope": "logic",
+    "description": "Generate Bloc-only logic.",
+    "prompt": "@workspace Generate ONLY Bloc logic for feature \"{feature_name}\" using unified list template. note: \"{note}\""
+  },
+  {
+    "name": "/generate-ui",
+    "scope": "ui",
+    "description": "UI-only generation.",
+    "prompt": "@workspace Generate ONLY UI at views/{feature_name}_page.dart. Use Material 3. note: \"{note}\""
+  },
+  {
+    "name": "/extend-service",
+    "scope": "service",
+    "description": "Extend service only.",
+    "prompt": "@workspace Update ONLY {feature_name}_service.dart by adding function {function_name} using {HTTP_METHOD} {API_ENDPOINT}. note: \"{note}\""
+  },
+  {
+    "name": "/extend-service-with-models",
+    "scope": "service",
+    "description": "Extend service + models.",
+    "prompt": "@workspace Update ONLY {feature_name}_service.dart AND generate required request/response models. note: \"{note}\""
+  },
+  {
+    "name": "/extend-repository",
+    "scope": "repo",
+    "description": "Extend repository only.",
+    "prompt": "@workspace Update ONLY {feature_name}_repository.dart by adding method {function_name} calling {ServiceFunction}. note: \"{note}\""
+  },
+  {
+    "name": "/extend-feature-endpoint",
+    "scope": "feature",
+    "description": "Add endpoint across layers + UI integration (Level B).",
+    "prompt": "@workspace Extend feature \"{feature_name}\" for endpoint {HTTP_METHOD} {API_ENDPOINT}. Update ONLY: service, repository, logic. Make layer service in core/services. Also integrate logic into existing UI (Level B): add triggers, loading indicator, error & success messages. All outputs must remain inside features/{feature_name} except service, service output in core/services/{feature_name}. In cubit use GlobalState for status. Make BLocProvider and BlocListener in views/{feature_name}_page. note: \"{note}\""
+  },
+  {
+    "name": "/add-endpoint",
+    "scope": "feature",
+    "description": "Shortcut for extend-feature-endpoint.",
+    "prompt": "/extend-feature-endpoint feature_name={feature_name} function_name={function_name} HTTP_METHOD={HTTP_METHOD} API_ENDPOINT={API_ENDPOINT} logic_type={logic_type} note=\"{note}\""
+  },
+  {
+    "name": "/slice-ui-page",
+    "scope": "ui",
+    "description": "Slice UI-only output.",
+    "prompt": "@workspace Slice UI into Flutter code. STRICT UI-ONLY. Use Material 3 + shared components. note: \"{note}\". Image description: {FIGMA_DETAILS}"
+  },
+  {
+    "name": "/integrate-api-multiple-endpoints",
+    "scope": "feature",
+    "description": "Integrate multiple API endpoints (no UI).",
+    "prompt": "@workspace Integrate multiple endpoints for feature \"{feature_name}\". Generate ONLY service, repository, logic, and models. Endpoints: {endpoints}. note: \"{note}\""
+  }
+]

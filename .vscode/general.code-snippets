@@ -1,0 +1,180 @@
+{
+	"service layer": {
+		"prefix": "snip_service",
+		"body": [
+		  "import 'package:flutter_boilerplate/core/injections/injections/injection.dart';",
+		  "import 'package:flutter_boilerplate/core/network/header_provider.dart';",
+		  "import 'package:flutter_boilerplate/core/network/http_client.dart';",
+		  "",
+		  "abstract class YourService {}",
+		  "",
+		  "class YourServiceImpl implements YourService {",
+		  "  final HttpClient httpClient;",
+		  "  final HeaderProvider headerProvider;",
+		  "",
+		  "  YourServiceImpl({",
+		  "    required this.httpClient,",
+		  "    required this.headerProvider,",
+		  "  });",
+		  "",
+		  "  factory YourServiceImpl.create() {",
+		  "    return YourServiceImpl(",
+		  "      httpClient: Injection.httpClient,",
+		  "      headerProvider: Injection.headerProvider,",
+		  "    );",
+		  "  }",
+		  "}",
+		  ""
+		],
+		"description": "service layer"
+	},
+
+	"endpoint layer": {
+		"prefix": "snip_endpoint",
+		"body": [
+		  "import 'package:flutter_boilerplate/core/network/url_builder.dart';",
+		  "",
+		  "class YourEndpoint {",
+		  "  YourEndpoint();",
+		  "",
+		  "  Uri yourEndpoint() {",
+		  "    return createUrl(",
+		  "      path: \"your/endpoint\",",
+		  "      queryParameters: {",
+		  "        \"id\": id,",
+		  "      },",
+		  "    );",
+		  "  }",
+		  "",
+		  "}",
+		  ""
+		],
+		"description": "endpoint layer"
+	},
+
+	"error handler layer": {
+		"prefix": "snip_error_handler",
+		"body": [
+			"if (state.status.isFailed) {",
+			" if (state.errorMessage == \"TOKEN_EXPIRED\") {",
+			"   RepositoryProvider.of<AuthenticationRepository>(context)",
+			"    .logout();",
+			" } else {",
+			"   AppTopSnackBar(context).showDanger(state.errorMessage);",
+			"  }",
+			"}",
+		],
+		"description": "error handler layer"
+	},
+
+	"error logic handler layer": {
+		"prefix": "snip_error_logic_handler",
+		"body": [
+			"on AppException catch (e) {",
+			"  emit(state.copyWith(",
+			"    status: GlobalState.failed,",
+			"      errorMessage: e.message,",
+			"    ));",
+			"  } catch (e) {",
+			"    emit(state.copyWith(",
+			"      status: GlobalState.failed,",
+			"    errorMessage: e.toString(),",
+			"    ));",
+			" }",
+		],
+		"description": "error logic handler layer"
+	  },
+
+	"text component": {
+		"prefix": "snip_text",
+		"body": [
+			"Text(",
+			"  '',",
+			"  textAlign: TextAlign.start,",
+			"  style: appTextTheme(context).bodyMedium?.copyWith(",
+			"     fontWeight: FontWeight.w400,",
+			"     color: appColorScheme(context).surfaceDim,",
+			"   ),",
+			"),",
+		],
+		"description": "text component"
+	},
+
+	"button component": {
+		"prefix": "snip_button",
+		"body": [
+			"AppButton(",
+			"  label: '',",
+			"  onTap: () {},",
+			"  type: AppButtonType.primary,",
+			"  size: AppButtonSize.medium,",
+			"  isFullWidth: true,",
+			"),",
+		],
+		"description": "button component"
+	},
+
+	"route": {
+		"prefix": "snip_route",
+		"body": [
+			"Navigator.of(context).push(AppTransition.pushTransition(",
+			"  const Placeholder(),",
+			"  Placeholder.routeSettings(),",
+			"));",
+		],
+		"description": "route"
+	},
+
+	"image svg": {
+		"prefix": "snip_img_svg",
+		"body": [
+			"SvgPicture.asset(",
+			"  AppAssets.homeIcon,",
+			"  width: 24.0,",
+			"  colorFilter: ColorFilter.mode(appColorScheme(context).primary, BlendMode.srcIn),",
+			"),",
+		],
+		"description": "image svg"
+	},
+
+	"image": {
+		"prefix": "snip_img",
+		"body": [
+			"Image.asset(",
+			"  AppAssets.homeIcon,",
+			"  width: 24.0,",
+			"  color: appColorScheme(context).primary,",
+			"  fit: BoxFit.cover,",
+			"),",
+		],
+		"description": "image svg"
+	},
+
+	"sizedbox width": {
+		"prefix": "snip_box_width",
+		"body": [
+			"const SizedBox(width: 16),",
+		],
+		"description": "sizedbox width"
+	},
+
+	"sizedbox height": {
+		"prefix": "snip_box_height",
+		"body": [
+			"const SizedBox(height: 16),",
+		],
+		"description": "sizedbox height"
+	},
+
+	"divider": {
+		"prefix": "snip_divider",
+		"body": [
+			"Divider(",
+				"color: appColorScheme(context).surfaceBright,",
+				"thickness: 8,",
+				"height: 36,",
+			"),",
+		],
+		"description": "sizedbox height"
+	},
+}

@@ -1,0 +1,34 @@
+class AppRouterName {
+  static const String splash = '/splash';
+  static const String onboard = '/onboard';
+  static const String login = '/login';
+  static const String forgotPassword = '/forgot-password';
+  static const String otpPassword = '/otp-password';
+  static const String resetPassword = '/reset-password';
+  static const String dashboard = '/';
+  static const String comingSoon = '/coming-soon';
+  static const String profile = '/profile';
+  static const String machineStock = '/machine-stock';
+  static const String machineHistory = '/machine-history';
+  static const String machineHistoryDetail = '/machine-history-detail';
+  static const String machinePickingHistory = '/machine-picking-history';
+  static const String machinePickingHistoryDetail = '/machine-picking-history-detail';
+  static const String scanMachine = '/scan-machine';
+  static const String scanTechnician = '/scan-technician';
+  static const String scanWarehouse = '/scan-warehouse';
+  static const String profileQr = '/profile-qr';
+  static const String machinePicking = '/machine-picking';
+  static const String machinePickingSuccess = '/machine-picking-success';
+  static const String scannerMultiple = '/scanner-multiple';
+  static const String machineReturn = '/machine-return';
+  static const String machineReturnSuccess = '/machine-return-success';
+  static const String machineTransfer = '/machine-transfer';
+  static const String machineTransferSuccess = '/machine-transfer-success';
+  static const String machineTransferHistory = '/machine-transfer-history';
+  static const String machineTransferHistoryDetail = '/machine-transfer-history-detail';
+  static const String signature = '/signature';
+  static const String machinePulling = '/machine-pulling';
+  static const String machinePullingSuccess = '/machine-pulling-success';
+  static const String machinePullingHistory = '/machine-pulling-history';
+  static const String machinePullingHistoryDetail = '/machine-pulling-history-detail';
+}

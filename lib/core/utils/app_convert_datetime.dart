@@ -1,0 +1,57 @@
+import 'package:intl/intl.dart';
+
+String countryCode = "id";
+
+class AppConvertDateTime {
+  String jm(DateTime dateTime) {
+    return DateFormat.jm().format(dateTime);
+  }
+
+  String jm24(DateTime dateTime) {
+    return DateFormat('HH:mm', countryCode).format(dateTime);
+  }
+
+  String dmy(DateTime dateTime) {
+    return DateFormat('dd/MM/yyyy', countryCode).format(dateTime);
+  }
+
+  String ymdDash(DateTime dateTime) {
+    return DateFormat('yyyy-MM-dd', countryCode).format(dateTime);
+  }
+
+  String edmy(DateTime dateTime) {
+    return DateFormat('EEEE, dd MMM yyyy', countryCode).format(dateTime);
+  }
+
+  String edMy(DateTime dateTime) {
+    return DateFormat('EEEE, dd MMMM yyyy', countryCode).format(dateTime);
+  }
+
+  String mdy(DateTime dateTime) {
+    return DateFormat('MM/dd/yyyy', countryCode).format(dateTime);
+  }
+
+  String dmyName(DateTime dateTime) {
+    return DateFormat('dd MMMM yyyy', countryCode).format(dateTime);
+  }
+
+  String dmyNameShort(DateTime dateTime) {
+    return DateFormat('dd MMM yyyy', countryCode).format(dateTime);
+  }
+
+  String mmm(DateTime dateTime) {
+    return DateFormat('MMM', countryCode).format(dateTime);
+  }
+
+  String mmmm(DateTime dateTime) {
+    return DateFormat('MMMM', countryCode).format(dateTime);
+  }
+
+  String mmyy(DateTime dateTime) {
+    return DateFormat('MMMM yyyy', countryCode).format(dateTime);
+  }
+
+  String yyyymmdd(DateTime dateTime) {
+    return DateFormat('yyyy-MM-dd', countryCode).format(dateTime);
+  }
+}
